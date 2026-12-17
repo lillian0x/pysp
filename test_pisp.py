@@ -82,6 +82,10 @@ class TestLispInterpreter(unittest.TestCase):
         self.assertEqual(run('"hello"'), "hello")
         self.assertEqual(run('(if (= 1 1) "Fizz" "Buzz")'), "Fizz")
 
+    # 8. lambdaのテスト
+    def test_lambda(self):
+        self.assertEqual(run("((lambda (x) (* x x)) 5)"), 25)
+
 
 if __name__ == "__main__":
     unittest.main()
