@@ -115,14 +115,22 @@ def eval_lisp(x, env):
         _, exp = x
         return exp
     elif x[0] == "define":  # 変数定義: (define r 10)
-        _, symbol, exp = x
-        env[symbol] = eval_lisp(exp, env)
+        if isinstance(x[1], list):
+            # (define (func arg1 arg2 ...) body1 body2 ...)
+            _, header, *bodies = x
+            symbol, *parms = header
+            body = ["begin", *bodies] if len(bodies) > 1 else bodies[0]
+            env[symbol] = Procedure(parms, body, env)
+        else:
+            _, symbol, exp = x
+            env[symbol] = eval_lisp(exp, env)
     elif x[0] == "if":  # 条件分岐: (if test conseq alt)
         _, test, conseq, alt = x
         exp = conseq if eval_lisp(test, env) else alt
         return eval_lisp(exp, env)
     elif x[0] == "lambda":
-        _, parms, body = x
+        _, parms, *bodies = x
+        body = ["begin", *bodies] if len(bodies) > 1 else bodies[0]
         return Procedure(parms, body, env)
     elif x[0] == "begin":
         val = None

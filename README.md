@@ -23,9 +23,9 @@ python pisp.py
 ```
 
 ```text
-pisp> (define square
-...     (lambda (x)
-...       (* x x)))
+pisp> (define
+...     (square x)
+...       (* x x))
 pisp> (square 7)
 49
 ```
@@ -33,7 +33,7 @@ pisp> (square 7)
 ### ファイル実行
 
 ```bash
-python pisp.py example/fizzbuzz.lisp
+python pisp.py example/fizzbuzz.scm
 ```
 
 ## テスト

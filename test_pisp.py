@@ -192,6 +192,15 @@ class TestLispInterpreter(unittest.TestCase):
         with self.assertRaises(SyntaxError):
             run(")")
 
+    def test_define_function_shorthand(self):
+        code = """
+        (begin
+          (define (square x) (* x x))
+          (define (add a b) (+ a b))
+          (add (square 3) (square 4)))
+        """
+        self.assertEqual(run(code), 25)
+
 
 if __name__ == "__main__":
     unittest.main()
