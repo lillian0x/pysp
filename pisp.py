@@ -1,9 +1,11 @@
 import operator as op
+import re
 import sys
 
 
 # 1. 字句解析
 def tokenize(chars: str) -> list:
+    chars = re.sub(r";.*", "", chars)
     return chars.replace("(", " ( ").replace(")", " ) ").split()
 
 
