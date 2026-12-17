@@ -66,6 +66,17 @@ class TestLispInterpreter(unittest.TestCase):
         # 組み合わせテスト：2番目の要素を取り出す（car と cdr の連携）
         self.assertEqual(run("(car (cdr (quote (10 20 30))))"), 20)
 
+    # 6. 比較演算子と null? のテスト
+    def test_comparisons_and_null(self):
+        self.assertTrue(run("(= 5 5)"))
+        self.assertFalse(run("(= 5 3)"))
+        self.assertTrue(run("(> 5 3)"))
+        self.assertTrue(run("(< 3 5)"))
+        self.assertTrue(run("(>= 5 5)"))
+        self.assertTrue(run("(<= 3 3)"))
+        self.assertTrue(run("(null? (quote ()))"))
+        self.assertFalse(run("(null? (quote (1)))"))
+
 
 if __name__ == "__main__":
     unittest.main()

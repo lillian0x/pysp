@@ -54,10 +54,16 @@ def standard_env() -> Env:
             "*": op.mul,
             "/": op.truediv,
             "%": op.mod,
+            ">": op.gt,
+            "<": op.lt,
+            ">=": op.ge,
+            "<=": op.le,
+            "=": op.eq,
             "car": lambda x: x[0],
             "cdr": lambda x: x[1:],
             "cons": lambda x, y: [x] + y,
             "list": lambda *x: list(x),
+            "null?": lambda x: x == [],
         }
     )
     return env
