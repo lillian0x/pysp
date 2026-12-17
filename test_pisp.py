@@ -86,6 +86,15 @@ class TestLispInterpreter(unittest.TestCase):
     def test_lambda(self):
         self.assertEqual(run("((lambda (x) (* x x)) 5)"), 25)
 
+    # 9. begin（ローカルスコープ・クロージャ）のテスト
+    def test_begin(self):
+        code = """
+        (begin
+          (define add (lambda (a b) (+ a b)))
+          (add 3 4))
+        """
+        self.assertEqual(run(code), 7)
+
 
 if __name__ == "__main__":
     unittest.main()

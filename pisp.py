@@ -91,6 +91,11 @@ def eval_lisp(x, env):
     elif x[0] == "lambda":
         _, parms, body = x
         return Procedure(parms, body, env)
+    elif x[0] == "begin":
+        val = None
+        for exp in x[1:]:
+            val = eval_lisp(exp, env)
+        return val
     else:  # 関数呼び出し: (+ 1 2)
         proc = eval_lisp(x[0], env)
         args = [eval_lisp(arg, env) for arg in x[1:]]
