@@ -1,4 +1,5 @@
 import operator as op
+import sys
 
 
 # 1. 字句解析
@@ -100,3 +101,37 @@ def eval_lisp(x, env):
         proc = eval_lisp(x[0], env)
         args = [eval_lisp(arg, env) for arg in x[1:]]
         return proc(*args)
+
+
+# PythonのオブジェクトをLisp表記の文字列に変換する
+def lisp_str(exp) -> str:
+    if isinstance(exp, list):
+        return "(" + " ".join(map(lisp_str, exp)) + ")"
+    return str(exp)
+
+
+# 指定された .lisp ファイルを読み込み、先頭からすべての式を実行する
+def run_file(filepath: str, env: Env | None = None):
+    if env is None:
+        env = standard_env()
+
+    with open(filepath, "r", encoding="utf-8") as f:
+        source = f.read()
+
+    tokens = tokenize(source)
+    result = None
+    # トークンが残っている間、トップレベルの式を1つずつ読み込んで評価する
+    while tokens:
+        ast = read_from_tokens(tokens)
+        result = eval_lisp(ast, env)
+    return result
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: python pisp.py <file.lisp>")
+        sys.exit(1)
+
+    result = run_file(sys.argv[1])
+    if result is not None:
+        print(lisp_str(result))
