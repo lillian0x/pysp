@@ -129,11 +129,39 @@ def run_file(filepath: str, env: Env | None = None):
     return result
 
 
-if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python pisp.py <file.lisp>")
-        sys.exit(1)
+# 対話型実行環境（REPL）を起動する
+def repl(prompt: str = "pisp> "):
+    env = standard_env()
+    print("Welcome to pisp! Type '(exit)' or press Ctrl+D to quit.")
 
-    result = run_file(sys.argv[1])
-    if result is not None:
-        print(lisp_str(result))
+    while True:
+        try:
+            line = input(prompt)
+        except (EOFError, KeyboardInterrupt):
+            print()  # 改行して綺麗に終了する
+            break
+
+        if not line.strip():
+            continue
+        if line.strip() == "(exit)":
+            break
+
+        try:
+            tokens = tokenize(line)
+            while tokens:
+                val = eval_lisp(read_from_tokens(tokens), env)
+                if val is not None:
+                    print(lisp_str(val))
+        except Exception as e:  # noqa: BLE001
+            print(f"Error: {e}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 2:
+        # ファイルが指定されたら実行
+        result = run_file(sys.argv[1])
+        if result is not None:
+            print(lisp_str(result))
+    else:
+        # 引数なしなら REPL を起動
+        repl()
