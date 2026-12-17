@@ -95,6 +95,11 @@ class TestLispInterpreter(unittest.TestCase):
         """
         self.assertEqual(run(code), 7)
 
+    # 10. 未定義シンボルのエラーテスト（Env.find の検証）
+    def test_undefined_symbol(self):
+        with self.assertRaises(NameError):
+            run("unknown_var")
+
 
 if __name__ == "__main__":
     unittest.main()
