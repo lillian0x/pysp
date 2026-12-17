@@ -135,6 +135,26 @@ class TestLispInterpreter(unittest.TestCase):
         ]
         self.assertEqual(run(code), expected)
 
+    # 12. Stalin Sort
+    def test_stalin_sort(self):
+        code = """
+        (begin
+          (define stalin-helper
+            (lambda (lst max-val)
+              (if (null? lst)
+                (quote ())
+                (if (>= (car lst) max-val)
+                  (cons (car lst) (stalin-helper (cdr lst) (car lst)))
+                  (stalin-helper (cdr lst) max-val)))))
+          (define stalin-sort
+            (lambda (lst)
+              (if (null? lst)
+                (quote ())
+                (cons (car lst) (stalin-helper (cdr lst) (car lst))))))
+          (stalin-sort (quote (1 2 5 3 4 7 6 9))))
+        """
+        self.assertEqual(run(code), [1, 2, 5, 7, 9])
+
 
 if __name__ == "__main__":
     unittest.main()
