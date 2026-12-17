@@ -130,30 +130,44 @@ def run_file(filepath: str, env: Env | None = None):
 
 
 # 対話型実行環境（REPL）を起動する
-def repl(prompt: str = "pisp> "):
+def repl(prompt: str = "pisp> ", cont_prompt: str = "...   "):
     env = standard_env()
     print("Welcome to pisp! Type '(exit)' or press Ctrl+D to quit.")
 
+    buffer = ""
+
     while True:
         try:
-            line = input(prompt)
+            line = input(cont_prompt if buffer else prompt)
         except (EOFError, KeyboardInterrupt):
             print()  # 改行して綺麗に終了する
+            if buffer:
+                buffer = ""
+                continue
             break
 
-        if not line.strip():
+        if not buffer and not line.strip():
             continue
-        if line.strip() == "(exit)":
+        if not buffer and line.strip() == "(exit)":
             break
+
+        buffer += line + "\n"
+
+        tokens = tokenize(buffer)
+        depth = tokens.count("(") - tokens.count(")")
+
+        if depth > 0:
+            continue
 
         try:
-            tokens = tokenize(line)
             while tokens:
                 val = eval_lisp(read_from_tokens(tokens), env)
                 if val is not None:
                     print(lisp_str(val))
         except Exception as e:  # noqa: BLE001
             print(f"Error: {e}")
+        finally:
+            buffer = ""
 
 
 if __name__ == "__main__":
