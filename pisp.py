@@ -72,7 +72,10 @@ def standard_env() -> Env:
 # 3. 評価
 def eval_lisp(x, env):
     if isinstance(x, str):  # シンボル参照
-        return env[x]
+        if x.startswith('"') and x.endswith('"'):
+            return x[1:-1]
+        # そうでなければ変数・関数名としてスコープを辿って探す
+        return env.find(x)[x]
     elif not isinstance(x, list):  # 数値リテラル
         return x
     elif x[0] == "quote":

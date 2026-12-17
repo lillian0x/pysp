@@ -77,6 +77,11 @@ class TestLispInterpreter(unittest.TestCase):
         self.assertTrue(run("(null? (quote ()))"))
         self.assertFalse(run("(null? (quote (1)))"))
 
+    # 7. 文字列リテラルのテスト
+    def test_string_literal(self):
+        self.assertEqual(run('"hello"'), "hello")
+        self.assertEqual(run('(if (= 1 1) "Fizz" "Buzz")'), "Fizz")
+
 
 if __name__ == "__main__":
     unittest.main()
