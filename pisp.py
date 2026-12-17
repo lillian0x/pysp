@@ -54,6 +54,10 @@ def standard_env() -> Env:
             "*": op.mul,
             "/": op.truediv,
             "%": op.mod,
+            "car": lambda x: x[0],
+            "cdr": lambda x: x[1:],
+            "cons": lambda x, y: [x] + y,
+            "list": lambda *x: list(x),
         }
     )
     return env
@@ -65,6 +69,9 @@ def eval_lisp(x, env):
         return env[x]
     elif not isinstance(x, list):  # 数値リテラル
         return x
+    elif x[0] == "quote":
+        _, exp = x
+        return exp
     elif x[0] == "define":  # 変数定義: (define r 10)
         _, symbol, exp = x
         env[symbol] = eval_lisp(exp, env)

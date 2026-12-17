@@ -44,6 +44,28 @@ class TestLispInterpreter(unittest.TestCase):
         # 偽のケース（0 は False 扱い）
         self.assertEqual(run("(if 0 100 200)"), 200)
 
+    def test_quote(self):
+        # 評価されずにそのままリストとして返るか
+        self.assertEqual(run("(quote (1 2 3))"), [1, 2, 3])
+        # シンボルが評価されずに文字列として返るか
+        self.assertEqual(run("(quote foo)"), "foo")
+        # 計算式を評価せずリストのまま保持できるか
+        self.assertEqual(run("(quote (+ 1 2))"), ["+", 1, 2])
+
+    def test_list_operations(self):
+        # car: 先頭要素
+        self.assertEqual(run("(car (quote (1 2 3)))"), 1)
+        # cdr: 先頭以外
+        self.assertEqual(run("(cdr (quote (1 2 3)))"), [2, 3])
+        # cons: 先頭に要素を追加
+        self.assertEqual(run("(cons 1 (quote (2 3)))"), [1, 2, 3])
+        # list: 引数を評価してリスト化
+        self.assertEqual(run("(list 1 (+ 1 1) 3)"), [1, 2, 3])
+
+    def test_combined_list_ops(self):
+        # 組み合わせテスト：2番目の要素を取り出す（car と cdr の連携）
+        self.assertEqual(run("(car (cdr (quote (10 20 30))))"), 20)
+
 
 if __name__ == "__main__":
     unittest.main()
