@@ -22,17 +22,45 @@ def read_from_tokens(tokens: list):
             return str(token)
 
 
-# 環境（組み込み関数の登録）
-env = {
-    "+": op.add,
-    "-": op.sub,
-    "*": op.mul,
-    "/": op.truediv,
-}
+class Env(dict):
+    def __init__(self, parms=(), args=(), outer: "Env | None" = None):
+        self.update(zip(parms, args))
+        self.outer = outer
+
+    def find(self, var):
+        if var in self:
+            return self
+        if self.outer is not None:
+            return self.outer.find(var)
+        raise NameError(f"未定義のシンボルです: {var}")
+
+
+class Procedure:
+    def __init__(self, parms, body, env):
+        self.parms = parms
+        self.body = body
+        self.env = env
+
+    def __call__(self, *args):
+        return eval_lisp(self.body, Env(self.parms, args, self.env))
+
+
+def standard_env() -> Env:
+    env = Env()
+    env.update(
+        {
+            "+": op.add,
+            "-": op.sub,
+            "*": op.mul,
+            "/": op.truediv,
+            "%": op.mod,
+        }
+    )
+    return env
 
 
 # 3. 評価
-def eval_lisp(x, env=env):
+def eval_lisp(x, env):
     if isinstance(x, str):  # シンボル参照
         return env[x]
     elif not isinstance(x, list):  # 数値リテラル
@@ -48,9 +76,3 @@ def eval_lisp(x, env=env):
         proc = eval_lisp(x[0], env)
         args = [eval_lisp(arg, env) for arg in x[1:]]
         return proc(*args)
-
-
-# 実行テスト
-program = "(+ 1 (* 2 3))"
-ast = read_from_tokens(tokenize(program))
-print(eval_lisp(ast))  # => 7

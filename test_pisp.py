@@ -1,13 +1,13 @@
 import unittest
 
-from pisp import env, eval_lisp, read_from_tokens, tokenize
+from pisp import eval_lisp, read_from_tokens, standard_env, tokenize
 
 
 # 文字列を受け取って一気に実行するヘルパー関数
 def run(program: str):
     # テストごとに環境（変数）が混ざらないようコピーを使う
-    local_env = env.copy()
-    return eval_lisp(read_from_tokens(tokenize(program)), local_env)
+    env = standard_env()
+    return eval_lisp(read_from_tokens(tokenize(program)), env)
 
 
 class TestLispInterpreter(unittest.TestCase):
@@ -28,12 +28,13 @@ class TestLispInterpreter(unittest.TestCase):
         self.assertEqual(run("(+ 1 2)"), 3)
         self.assertEqual(run("(+ 1 (* 2 3))"), 7)
         self.assertEqual(run("(- 10 (/ 6 2))"), 7.0)
+        self.assertEqual(run("(- 10 (% 6 4))"), 8)
 
     # 4. 変数定義（define）のテスト
     def test_define(self):
-        local_env = env.copy()
-        eval_lisp(read_from_tokens(tokenize("(define x 10)")), local_env)
-        result = eval_lisp(read_from_tokens(tokenize("(* x 5)")), local_env)
+        env = standard_env()
+        eval_lisp(read_from_tokens(tokenize("(define x 10)")), env)
+        result = eval_lisp(read_from_tokens(tokenize("(* x 5)")), env)
         self.assertEqual(result, 50)
 
     # 5. 条件分岐（if）のテスト
