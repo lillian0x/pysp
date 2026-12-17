@@ -20,3 +20,7 @@ lispファイルを実行するには
 ```bash
 python pisp.py example/fizzbuzz.lisp
 ```
+
+## REPL
+
+REPLではemacs keybindが使えます。

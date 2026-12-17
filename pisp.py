@@ -1,5 +1,6 @@
 import operator as op
 import re
+import readline
 import sys
 
 
@@ -131,6 +132,9 @@ def run_file(filepath: str, env: Env | None = None):
 
 # 対話型実行環境（REPL）を起動する
 def repl(prompt: str = "pisp> ", cont_prompt: str = "...   "):
+    # enable emacs keybind
+    readline.parse_and_bind("set editing-mode emacs")
+
     env = standard_env()
     print("Welcome to pisp! Type '(exit)' or press Ctrl+D to quit.")
 
