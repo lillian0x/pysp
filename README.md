@@ -6,13 +6,15 @@ Pythonで書かれたLISPインタプリタ
 
 - 外部ライブラリ不要
 - emacs キーバインド、複数行入力に対応したREPL
+- Scheme Likeな文法
 
 ## 使える構文
 
-- 特殊形式: `quote`, `define`, `if`, `lambda`, `begin`, `'`
+- 特殊形式: `quote`, `define`, `if`, `lambda`, `begin`, `'`,`cond`,`let`,`set!`,`and`,`or`
 - 演算子: `+`, `-`, `*`, `/`, `%`, `<`, `>`, `<=`, `>=`, `=`
 - リスト操作: `car`, `cdr`, `cons`, `list`, `null?`
 - コメント: `;` から行末まで
+- アトム:`#f`,`#t`
 
 ## 使い方
 

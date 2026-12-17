@@ -40,10 +40,8 @@ class TestLispInterpreter(unittest.TestCase):
 
     # 5. 条件分岐（if）のテスト
     def test_if(self):
-        # 真のケース（1 は True 扱い）
         self.assertEqual(run("(if 1 100 200)"), 100)
-        # 偽のケース（0 は False 扱い）
-        self.assertEqual(run("(if 0 100 200)"), 200)
+        self.assertEqual(run("(if #f 100 200)"), 200)
 
     def test_quote(self):
         # 評価されずにそのままリストとして返るか
@@ -200,6 +198,33 @@ class TestLispInterpreter(unittest.TestCase):
           (add (square 3) (square 4)))
         """
         self.assertEqual(run(code), 25)
+
+    def test_scheme_syntax(self):
+        # cond と else
+        code_cond = """
+        (cond ((< 5 3) "lt")
+              ((= 5 5) "eq")
+              (else "other"))
+        """
+        self.assertEqual(run(code_cond), "eq")
+
+        # let（ローカル束縛）と暗黙の begin
+        code_let = """
+        (let ((x 10)
+              (y 20))
+          (define z (+ x y))
+          (* z 2))
+        """
+        self.assertEqual(run(code_let), 60)
+
+        # #t / #f と set!
+        code_set = """
+        (begin
+          (define count 0)
+          (set! count (+ count 1))
+          (if #f 0 count))
+        """
+        self.assertEqual(run(code_set), 1)
 
 
 if __name__ == "__main__":

@@ -21,8 +21,12 @@ def tokenize(chars: str) -> list[str]:
     return [tok for tok in TOKEN_REGEX.findall(chars) if not tok.startswith(";")]
 
 
+# 整数 -> 浮動小数点 -> シンボル/文字列 の順で変換する
 def atom(token: str):
-    """整数 -> 浮動小数点 -> シンボル/文字列 の順で変換する"""
+    if token == "#t":
+        return True
+    if token == "#f":
+        return False
     try:
         return int(token)
     except ValueError:
@@ -126,7 +130,7 @@ def eval_lisp(x, env):
             env[symbol] = eval_lisp(exp, env)
     elif x[0] == "if":  # 条件分岐: (if test conseq alt)
         _, test, conseq, alt = x
-        exp = conseq if eval_lisp(test, env) else alt
+        exp = conseq if (eval_lisp(test, env)) is not False else alt
         return eval_lisp(exp, env)
     elif x[0] == "lambda":
         _, parms, *bodies = x
@@ -137,6 +141,41 @@ def eval_lisp(x, env):
         for exp in x[1:]:
             val = eval_lisp(exp, env)
         return val
+    elif x[0] == "set!":
+        # 既存変数の破壊的代入: (set! var exp)
+        _, symbol, exp = x
+        env.find(symbol)[symbol] = eval_lisp(exp, env)
+    elif x[0] == "cond":
+        for clause in x[1:]:
+            test, *exps = clause
+            if test == "else" or eval_lisp(test, env):
+                body = ["begin", *exps] if len(exps) > 1 else exps[0]
+                return eval_lisp(body, env)
+        return None
+    elif x[0] == "let":
+        # (let ((var1 val1) (var2 val2)) body1 body2 ...)
+        # Scheme の仕様通り ((lambda (var1 var2) body) val1 val2) に変換
+        _, bindings, *bodies = x
+        parms = [b[0] for b in bindings]
+        args = [eval_lisp(b[1], env) for b in bindings]
+        body = ["begin", *bodies] if len(bodies) > 1 else bodies[0]
+        return eval_lisp(body, Env(parms, args, env))
+    elif x[0] == "and":
+        # 短絡評価する and
+        val = True
+        for exp in x[1:]:
+            val = eval_lisp(exp, env)
+            if val is False:
+                return False
+        return val
+
+    elif x[0] == "or":
+        # 短絡評価する or
+        for exp in x[1:]:
+            val = eval_lisp(exp, env)
+            if val is not False:
+                return val
+        return False
     else:  # 関数呼び出し: (+ 1 2)
         proc = eval_lisp(x[0], env)
         args = [eval_lisp(arg, env) for arg in x[1:]]
@@ -145,6 +184,10 @@ def eval_lisp(x, env):
 
 # PythonのオブジェクトをLisp表記の文字列に変換する
 def lisp_str(exp) -> str:
+    if exp is True:
+        return "#t"
+    if exp is False:
+        return "#f"
     if isinstance(exp, list):
         return "(" + " ".join(map(lisp_str, exp)) + ")"
     return str(exp)
