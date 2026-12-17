@@ -1,10 +1,11 @@
 import unittest
+from typing import Any
 
 from pisp import eval_lisp, read_from_tokens, standard_env, tokenize
 
 
 # 文字列を受け取って一気に実行するヘルパー関数
-def run(program: str):
+def run(program: str) -> Any:
     # テストごとに環境（変数）が混ざらないようコピーを使う
     env = standard_env()
     return eval_lisp(read_from_tokens(tokenize(program)), env)
@@ -154,6 +155,42 @@ class TestLispInterpreter(unittest.TestCase):
           (stalin-sort (quote (1 2 5 3 4 7 6 9))))
         """
         self.assertEqual(run(code), [1, 2, 5, 7, 9])
+
+    def test_tokenize_advanced(self):
+        # 空白入り文字列とコメント、シングルクォートの混在
+        code = """
+        ; これはコメント (括弧が入っていても無視)
+        (define msg "Hello, World!")
+        (car '(1 2 3))
+        """
+        expected = [
+            "(",
+            "define",
+            "msg",
+            '"Hello, World!"',
+            ")",
+            "(",
+            "car",
+            "'",
+            "(",
+            "1",
+            "2",
+            "3",
+            ")",
+            ")",
+        ]
+        self.assertEqual(tokenize(code), expected)
+
+    def test_quote_shorthand_and_float(self):
+        self.assertEqual(run("'(1 2 3)"), [1, 2, 3])
+        self.assertEqual(run("(car '(10 20))"), 10)
+        self.assertAlmostEqual(run("(+ 1.5 2.25)"), 3.75)
+
+    def test_syntax_errors(self):
+        with self.assertRaises(SyntaxError):
+            run("(+ 1 2")
+        with self.assertRaises(SyntaxError):
+            run(")")
 
 
 if __name__ == "__main__":

@@ -3,27 +3,56 @@ import re
 import readline
 import sys
 
+TOKEN_REGEX = re.compile(
+    r"""
+    ;[^\n]*            # コメント（; から行末まで）
+    | "(?:\\.|[^"\\])*"  # 文字列リテラル（空白・エスケープ文字 \" に対応）
+    | '                  # シングルクォート（quote の省略記法用）
+    | \(                 # 開き括弧
+    | \)                 # 閉じ括弧
+    | [^\s()'"]+         # シンボル・数値（空白と区切り文字以外）
+    """,
+    re.VERBOSE,
+)
+
 
 # 1. 字句解析
-def tokenize(chars: str) -> list:
-    chars = re.sub(r";.*", "", chars)
-    return chars.replace("(", " ( ").replace(")", " ) ").split()
+def tokenize(chars: str) -> list[str]:
+    return [tok for tok in TOKEN_REGEX.findall(chars) if not tok.startswith(";")]
+
+
+def atom(token: str):
+    """整数 -> 浮動小数点 -> シンボル/文字列 の順で変換する"""
+    try:
+        return int(token)
+    except ValueError:
+        try:
+            return float(token)
+        except ValueError:
+            return token
 
 
 # 2. 構文解析
-def read_from_tokens(tokens: list):
+def read_from_tokens(tokens: list[str]):
+    if not tokens:
+        raise SyntaxError("unexpected EOF")
+
     token = tokens.pop(0)
     if token == "(":
         L = []
         while tokens[0] != ")":
             L.append(read_from_tokens(tokens))
+            if not tokens:
+                raise SyntaxError("unexpected EOF: missing ')'")
         tokens.pop(0)  # ')' を捨てる
         return L
+    elif token == ")":
+        raise SyntaxError("unexpected ')'")
+    elif token == "'":
+        # 'x を (quote x) に変換
+        return ["quote", read_from_tokens(tokens)]
     else:
-        try:
-            return int(token)
-        except ValueError:
-            return str(token)
+        return atom(token)
 
 
 class Env(dict):
@@ -76,8 +105,8 @@ def standard_env() -> Env:
 # 3. 評価
 def eval_lisp(x, env):
     if isinstance(x, str):  # シンボル参照
-        if x.startswith('"') and x.endswith('"'):
-            return x[1:-1]
+        if x.startswith('"') and x.endswith('"') and len(x) >= 2:
+            return bytes(x[1:-1], "utf-8").decode("unicode_escape")
         # そうでなければ変数・関数名としてスコープを辿って探す
         return env.find(x)[x]
     elif not isinstance(x, list):  # 数値リテラル

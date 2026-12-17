@@ -9,7 +9,7 @@ Pythonで書かれたLISPインタプリタ
 
 ## 使える構文
 
-- 特殊形式: `quote`, `define`, `if`, `lambda`, `begin`
+- 特殊形式: `quote`, `define`, `if`, `lambda`, `begin`, `'`
 - 演算子: `+`, `-`, `*`, `/`, `%`, `<`, `>`, `<=`, `>=`, `=`
 - リスト操作: `car`, `cdr`, `cons`, `list`, `null?`
 - コメント: `;` から行末まで
