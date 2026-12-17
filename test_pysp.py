@@ -1,7 +1,7 @@
 import unittest
 from typing import Any
 
-from pisp import eval_lisp, read_from_tokens, standard_env, tokenize
+from pysp import eval_lisp, read_from_tokens, standard_env, tokenize
 
 
 # 文字列を受け取って一気に実行するヘルパー関数

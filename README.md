@@ -1,4 +1,4 @@
-# Pisp
+# Pysp
 
 Pythonで書かれたLISPインタプリタ
 
@@ -19,21 +19,21 @@ Pythonで書かれたLISPインタプリタ
 ### REPL
 
 ```bash
-python pisp.py
+python pysp.py
 ```
 
 ```text
-pisp> (define
+pysp> (define
 ...     (square x)
 ...       (* x x))
-pisp> (square 7)
+pysp> (square 7)
 49
 ```
 
 ### ファイル実行
 
 ```bash
-python pisp.py example/fizzbuzz.scm
+python pysp.py example/fizzbuzz.scm
 ```
 
 ## テスト
