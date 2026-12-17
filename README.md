@@ -39,7 +39,7 @@ python pisp.py example/fizzbuzz.lisp
 ## テスト
 
 ```bash
-python -m unittest test_pisp.py
+python -m unittest
 ```
 
 ## 開発
