@@ -24,13 +24,7 @@ Pythonで書かれたScheme likeな文法を持つ軽量LISPインタプリタ
 python pysp.py
 ```
 
-```text
-pysp> (define
-...     (square x)
-...       (* x x))
-pysp> (square 7)
-49
-```
+![Main REPL Demo](assets/repl.gif)
 
 ### ファイル実行
 

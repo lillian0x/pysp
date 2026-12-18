@@ -47,8 +47,43 @@
           buildInputs = enabledPackages;
           packages = with pkgs; [
             python314
+            vhs
             pyright
           ];
+        };
+      }
+    );
+    apps = forAllSystems (
+      system: let
+        pkgs = pkgsFor system;
+        genGifs = pkgs.writeShellApplication {
+          name = "gen-gifs";
+          runtimeInputs = with pkgs; [vhs python314];
+          text = ''
+              set -euo pipefail
+            mkdir -p assets
+              for t in tapes/*.tape; do
+                out=$(awk '/^Output[[:space:]]+/ { print $2; exit }' "$t")
+
+                if [ -z "$out" ]; then
+                  echo "Skipping $t (no Output directive found)"
+                  continue
+                fi
+
+                # 出力先が存在しない、または .tape の方が新しい場合のみ生成
+                if [ ! -f "$out" ] || [ "$t" -nt "$out" ]; then
+                  echo "Generating $out from $t..."
+                  vhs "$t"
+                else
+                  echo "Skipping $t (up to date)"
+                fi
+              done
+          '';
+        };
+      in {
+        gen-gifs = {
+          type = "app";
+          program = "${pkgs.lib.getExe genGifs}";
         };
       }
     );
