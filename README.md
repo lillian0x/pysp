@@ -64,6 +64,15 @@ AI はあくまで開発を加速させるためのツール（設計の相談�
 として利用しており、Pysp 自体は AI の存在を前提とせずに設計・保守されています。
 最終的なコードの確認・理解・動作検証はすべて自身で行っています。
 
+## ライセンス
+
+このプロジェクトは、以下のいずれかのライセンス（デュアルライセンス）の下で公開されています。お好きな方を選択できます。
+
+- [ISC License](LICENSE-ISC)
+- [ISC OMURICE-WARE License](LICENSE-OMURICE)
+
+THE ISC OMURICE-WARE Licenseの詳細は[こちら](https://github.com/lillian0x/isc-omurice-ware)
+
 ## 作成時期
 
 2026年12月
