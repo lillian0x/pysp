@@ -32,6 +32,8 @@ python pysp.py
 python pysp.py example/fizzbuzz.scm
 ```
 
+![Fizzbuzz Demo](assets/fizzbuzz.gif)
+
 ## テスト
 
 ```bash
