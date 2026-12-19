@@ -17,5 +17,9 @@
 
 ; 実行例
 (define sample '(1 2 5 3 5 7 2 9 8 10))
+(display "befor")
+(display sample)
+(newline)
+(display "after")
 (stalin-sort sample)
 ; => (1 2 5 5 7 9 10)

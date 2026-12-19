@@ -35,6 +35,15 @@ python pysp.py example/fizzbuzz.scm
 
 ![Fizzbuzz Demo](assets/fizzbuzz.gif)
 
+<details>
+<summary>他のデモ・スクリーンショットを見る</summary>
+
+| Stalin Sort |
+| :---: |
+| ![Stalin Sort](assets/stalin_sort.gif) |
+
+</details>
+
 ## テスト
 
 ```bash
