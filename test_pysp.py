@@ -1,14 +1,16 @@
+import contextlib
+import io
 import unittest
 from typing import Any
 
-from pysp import eval_lisp, read_from_tokens, standard_env, tokenize
+import pysp
 
 
 # 文字列を受け取って一気に実行するヘルパー関数
 def run(program: str) -> Any:
     # テストごとに環境（変数）が混ざらないようコピーを使う
-    env = standard_env()
-    return eval_lisp(read_from_tokens(tokenize(program)), env)
+    env = pysp.standard_env()
+    return pysp.eval_lisp(pysp.read_from_tokens(pysp.tokenize(program)), env)
 
 
 class TestLispInterpreter(unittest.TestCase):
@@ -16,13 +18,13 @@ class TestLispInterpreter(unittest.TestCase):
     def test_tokenize(self):
         code = "(+ 1 (* 2 3))"
         expected = ["(", "+", "1", "(", "*", "2", "3", ")", ")"]
-        self.assertEqual(tokenize(code), expected)
+        self.assertEqual(pysp.tokenize(code), expected)
 
     # 2. 構文解析のテスト
     def test_parser(self):
         tokens = ["(", "+", "1", "(", "*", "2", "3", ")", ")"]
         expected_ast = ["+", 1, ["*", 2, 3]]
-        self.assertEqual(read_from_tokens(tokens), expected_ast)
+        self.assertEqual(pysp.read_from_tokens(tokens), expected_ast)
 
     # 3. 評価（四則演算とネスト）のテスト
     def test_eval_arithmetic(self):
@@ -33,9 +35,9 @@ class TestLispInterpreter(unittest.TestCase):
 
     # 4. 変数定義（define）のテスト
     def test_define(self):
-        env = standard_env()
-        eval_lisp(read_from_tokens(tokenize("(define x 10)")), env)
-        result = eval_lisp(read_from_tokens(tokenize("(* x 5)")), env)
+        env = pysp.standard_env()
+        pysp.eval_lisp(pysp.read_from_tokens(pysp.tokenize("(define x 10)")), env)
+        result = pysp.eval_lisp(pysp.read_from_tokens(pysp.tokenize("(* x 5)")), env)
         self.assertEqual(result, 50)
 
     # 5. 条件分岐（if）のテスト
@@ -177,7 +179,7 @@ class TestLispInterpreter(unittest.TestCase):
             ")",
             ")",
         ]
-        self.assertEqual(tokenize(code), expected)
+        self.assertEqual(pysp.tokenize(code), expected)
 
     def test_quote_shorthand_and_float(self):
         self.assertEqual(run("'(1 2 3)"), [1, 2, 3])
@@ -225,6 +227,50 @@ class TestLispInterpreter(unittest.TestCase):
           (if #f 0 count))
         """
         self.assertEqual(run(code_set), 1)
+
+
+class TestIO(unittest.TestCase):
+    def setUp(self):
+        self.env = pysp.standard_env()
+
+    def eval_with_stdout(self, code):
+        """式を評価し、(戻り値, 標準出力の文字列) を返すヘルパー"""
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            tokens = pysp.tokenize(code)
+            ast = pysp.read_from_tokens(tokens)
+            result = pysp.eval_lisp(ast, self.env)
+        return result, buf.getvalue()
+
+    def test_display_symbol_and_number(self):
+        _, out = self.eval_with_stdout("(display 'FizzBuzz)")
+        self.assertEqual(out, "FizzBuzz")
+
+        _, out = self.eval_with_stdout("(display 42)")
+        self.assertEqual(out, "42")
+
+    def test_display_no_trailing_newline(self):
+        _, out = self.eval_with_stdout("(begin (display 'Fizz) (display 'Buzz))")
+        self.assertEqual(out, "FizzBuzz")
+
+    def test_newline(self):
+        _, out = self.eval_with_stdout("(newline)")
+        self.assertEqual(out, "\n")
+
+    def test_display_and_newline_sequence(self):
+        _, out = self.eval_with_stdout(
+            "(begin (display 'Fizz) (newline) (display 'Buzz) (newline))"
+        )
+        self.assertEqual(out, "Fizz\nBuzz\n")
+
+    def test_display_list(self):
+        _, out = self.eval_with_stdout("(display '(1 2 3))")
+        # display が to_scheme_str 等を通すなら "(1 2 3)"、そのまま print(x) なら "[1, 2, 3]"
+        self.assertEqual(out, "(1 2 3)")
+
+    def test_newline_rejects_extra_args(self):
+        with self.assertRaises(TypeError):
+            self.eval_with_stdout("(newline 1)")
 
 
 if __name__ == "__main__":

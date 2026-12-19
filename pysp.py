@@ -5,7 +5,7 @@ import sys
 
 TOKEN_REGEX = re.compile(
     r"""
-    ;[^\n]*            # コメント（; から行末まで）
+    ;[^\n]*              # コメント（; から行末まで）
     | "(?:\\.|[^"\\])*"  # 文字列リテラル（空白・エスケープ文字 \" に対応）
     | '                  # シングルクォート（quote の省略記法用）
     | \(                 # 開き括弧
@@ -101,6 +101,8 @@ def standard_env() -> Env:
             "cons": lambda x, y: [x] + y,
             "list": lambda *x: list(x),
             "null?": lambda x: x == [],
+            "display": lambda x: print(lisp_str(x), end="", flush=True),
+            "newline": lambda: print(flush=True),
         }
     )
     return env
