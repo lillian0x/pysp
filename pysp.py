@@ -1,4 +1,7 @@
+import functools
+import math
 import operator as op
+import random
 import re
 import readline
 import sys
@@ -87,24 +90,43 @@ def standard_env() -> Env:
     env = Env()
     env.update(
         {
-            "+": op.add,
-            "-": op.sub,
-            "*": op.mul,
-            "/": op.truediv,
+            "+": lambda *args: sum(args),
+            "*": lambda *args: functools.reduce(op.mul, args, 1),
+            "-": lambda first, *rest: -first if not rest else first - sum(rest),
+            "/": lambda first, *rest: (
+                1 / first if not rest else functools.reduce(op.truediv, rest, first)
+            ),
             "%": op.mod,
-            ">": op.gt,
-            "<": op.lt,
-            ">=": op.ge,
-            "<=": op.le,
-            "=": op.eq,
+            "=": lambda *args: all(
+                args[i] == args[i + 1] for i in range(len(args) - 1)
+            ),
+            "<": lambda *args: all(args[i] < args[i + 1] for i in range(len(args) - 1)),
+            ">": lambda *args: all(args[i] > args[i + 1] for i in range(len(args) - 1)),
+            "<=": lambda *args: all(
+                args[i] <= args[i + 1] for i in range(len(args) - 1)
+            ),
+            ">=": lambda *args: all(
+                args[i] >= args[i + 1] for i in range(len(args) - 1)
+            ),
             "car": lambda x: x[0],
             "cdr": lambda x: x[1:],
             "cons": lambda x, y: [x] + y,
             "list": lambda *x: list(x),
+            "max": lambda *x: max(x),
+            "min": lambda *x: min(x),
+            "append": lambda *lists: [item for lst in lists for item in lst],
+            "string-append": lambda *args: "".join(str(a) for a in args),
             "null?": lambda x: x == [],
             "display": lambda x: print(lisp_str(x), end="", flush=True),
             "newline": lambda: print(flush=True),
             "sleep": lambda s: time.sleep(s),
+            "sin": math.sin,
+            "cos": math.cos,
+            "sqrt": math.sqrt,
+            "floor": math.floor,
+            "random": random.random,
+            "int": int,
+            "str": str,
         }
     )
     return env

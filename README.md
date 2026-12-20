@@ -12,11 +12,12 @@ Pythonで書かれたScheme likeな文法を持つ軽量LISPインタプリタ
 
 - 特殊形式: `quote`, `define`, `if`, `lambda`, `begin`, `'`,`cond`,`let`,`set!`,`and`,`or`
 - 演算子: `+`, `-`, `*`, `/`, `%`, `<`, `>`, `<=`, `>=`, `=`
-- リスト操作: `car`, `cdr`, `cons`, `list`, `null?`
+- リスト操作: `car`, `cdr`, `cons`, `list`, `null?`, `append`
 - コメント: `;` から行末まで
 - アトム:`#f`,`#t`
 - 出力:`newline`,`display`
-- `sleep`
+- `sleep`, `max`, `min`, `string-append`
+- 数学: `sin`, `cos`, `sqrt`, `floor`, `random`, `int`, `str`
 
 ## 使い方
 
