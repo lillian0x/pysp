@@ -41,7 +41,11 @@ python pysp.py example/fizzbuzz.scm
 
 | Stalin Sort | Rule30 |
 | :---: | :---: |
-| ![Stalin Sort](assets/stalin_sort.gif) | ![Rule30](assets/rule30.gif) |
+| ![Stalin Sort Demo](assets/stalin_sort.gif) | ![Rule30 Demo](assets/rule30.gif) |
+
+| Life Game |
+| :---: |
+| ![Life Game Demo](assets/life.gif) |
 
 </details>
 
