@@ -16,6 +16,7 @@ Pythonで書かれたScheme likeな文法を持つ軽量LISPインタプリタ
 - コメント: `;` から行末まで
 - アトム:`#f`,`#t`
 - 出力:`newline`,`display`
+- `sleep`
 
 ## 使い方
 

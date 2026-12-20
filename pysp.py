@@ -2,6 +2,7 @@ import operator as op
 import re
 import readline
 import sys
+import time
 
 TOKEN_REGEX = re.compile(
     r"""
@@ -103,6 +104,7 @@ def standard_env() -> Env:
             "null?": lambda x: x == [],
             "display": lambda x: print(lisp_str(x), end="", flush=True),
             "newline": lambda: print(flush=True),
+            "sleep": lambda s: time.sleep(s),
         }
     )
     return env
