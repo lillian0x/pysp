@@ -44,9 +44,9 @@ python pysp.py example/fizzbuzz.scm
 | :---: | :---: |
 | ![Stalin Sort Demo](assets/stalin_sort.gif) | ![Rule30 Demo](assets/rule30.gif) |
 
-| Life Game |
-| :---: |
-| ![Life Game Demo](assets/life.gif) |
+| Life Game | Donut math |
+| :---: | :---: |
+| ![Life Game Demo](assets/life.gif) | ![Donut Math Demo](assets/donut.gif) |
 
 </details>
 
