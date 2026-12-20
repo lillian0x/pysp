@@ -50,6 +50,12 @@ python pysp.py example/fizzbuzz.scm
 python -m unittest
 ```
 
+詳細を確認したい場合は以下のコマンドを実行して下さい。
+
+```bash
+python -m unittest -v
+```
+
 ## 開発
 
 開発環境は`flake.nix`の`devShells`を使う事を推奨しますが、
