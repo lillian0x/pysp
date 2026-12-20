@@ -1,23 +1,25 @@
 # Pysp
 
-Pythonで書かれたScheme likeな文法を持つ軽量LISPインタプリタ
+Pure Pythonで書かれたScheme likeな文法を持つ軽量LISPインタプリタ
 
 ## 特徴
 
-- 外部ライブラリ不要、Pure Python
-- emacs キーバインド、複数行入力に対応したREPL
-- Scheme Likeな文法
+- **軽量・外部依存ゼロ**: Pure Python かつ単一ファイル（`pysp.py`）で完結し、Python環境があればすぐに実行可能
+- **実用的な Scheme サブセット**: クロージャ、可変長演算子、短絡評価（`and`/`or`）、`let`/`cond`/`set!` に対応
+- **使いやすい REPL**: emacs キーバインドと括弧の深さに応じた複数行入力をサポート
+- **表現力の高い組み込み関数**: 数学関数や `sleep` を備え、ターミナル上でアニメーションやジェネレーティブアートを実行可能
 
 ## 使える構文
 
-- 特殊形式: `quote`, `define`, `if`, `lambda`, `begin`, `'`,`cond`,`let`,`set!`,`and`,`or`
-- 演算子: `+`, `-`, `*`, `/`, `%`, `<`, `>`, `<=`, `>=`, `=`
-- リスト操作: `car`, `cdr`, `cons`, `list`, `null?`, `append`
-- コメント: `;` から行末まで
-- アトム:`#f`,`#t`
-- 出力:`newline`,`display`
-- `sleep`, `max`, `min`, `string-append`
-- 数学: `sin`, `cos`, `sqrt`, `floor`, `random`, `int`, `str`
+| カテゴリ | 構文・関数 |
+| :--- | :--- |
+| **特殊形式** | `quote`, `'`, `define`, `if`, `lambda`, `begin`, `cond`, `let`, `set!`, `and`, `or` |
+| **演算子** | `+`, `-`, `*`, `/`, `%`, `<`, `>`, `<=`, `>=`, `=` |
+| **リスト操作** | `car`, `cdr`, `cons`, `list`, `null?`, `append` |
+| **数学・乱数** | `sin`, `cos`, `sqrt`, `floor`, `random`, `max`, `min` |
+| **文字列・型変換** | `string-append`, `int`, `str` |
+| **入出力・制御** | `display`, `newline`, `sleep` |
+| **その他** | コメント (`;` から行末まで), 真偽値 (`#t`, `#f`) |
 
 ## 使い方
 
