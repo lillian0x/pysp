@@ -38,9 +38,9 @@ python pysp.py example/fizzbuzz.scm
 <details>
 <summary>他のデモ・スクリーンショットを見る</summary>
 
-| Stalin Sort |
-| :---: |
-| ![Stalin Sort](assets/stalin_sort.gif) |
+| Stalin Sort | Rule30 |
+| :---: | :---: |
+| ![Stalin Sort](assets/stalin_sort.gif) | ![Rule30](assets/rule30.gif) |
 
 </details>
 
