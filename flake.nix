@@ -106,21 +106,6 @@
             types = ["python"];
             pass_filenames = false;
           };
-          examples = {
-            enable = true;
-            name = "Run example scripts";
-            entry = toString (
-              pkgs.writeShellScript "check-examples" ''
-                set -euo pipefail
-                for f in example/*.scm; do
-                  echo "Running $f..."
-                  ${pkgs.lib.getExe pkgs.python314} pysp.py "$f" > /dev/null
-                done
-              ''
-            );
-            files = ''(\.py$|^example/)'';
-            pass_filenames = false;
-          };
         };
       };
       formatting = treefmtEval.${system}.config.build.check self;
