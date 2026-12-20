@@ -32,21 +32,21 @@ python pysp.py
 ### ファイル実行
 
 ```bash
-python pysp.py example/fizzbuzz.scm
+python pysp.py example/donut.scm
 ```
-
-![Fizzbuzz Demo](assets/fizzbuzz.gif)
+![Donut Math Demo](assets/donut.gif)
 
 <details>
 <summary>他のデモ・スクリーンショットを見る</summary>
 
-| Stalin Sort | Rule30 |
+| Stalin Sort | FizzBuzz |
 | :---: | :---: |
-| ![Stalin Sort Demo](assets/stalin_sort.gif) | ![Rule30 Demo](assets/rule30.gif) |
+| ![Stalin Sort Demo](assets/stalin_sort.gif) | ![Fizzbuzz Demo](assets/fizzbuzz.gif) |
 
-| Life Game | Donut math |
+
+| Life Game | Rule30 |
 | :---: | :---: |
-| ![Life Game Demo](assets/life.gif) | ![Donut Math Demo](assets/donut.gif) |
+| ![Life Game Demo](assets/life.gif) | ![Rule30 Demo](assets/rule30.gif) |
 
 </details>
 
