@@ -38,9 +38,6 @@ python pysp.py example/donut.scm
 ```
 ![Donut Math Demo](assets/donut.gif)
 
-<details>
-<summary>他のデモ・スクリーンショットを見る</summary>
-
 | Stalin Sort | FizzBuzz |
 | :---: | :---: |
 | ![Stalin Sort Demo](assets/stalin_sort.gif) | ![Fizzbuzz Demo](assets/fizzbuzz.gif) |
@@ -50,7 +47,6 @@ python pysp.py example/donut.scm
 | :---: | :---: |
 | ![Life Game Demo](assets/life.gif) | ![Rule30 Demo](assets/rule30.gif) |
 
-</details>
 
 ## テスト
 
